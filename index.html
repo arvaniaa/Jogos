@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bancada — Índice de Jogos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1418;
+    --bg-panel: #171e24;
+    --bg-panel-hover: #1d262d;
+    --line: #2a343c;
+    --text: #e7ecef;
+    --text-dim: #8fa0aa;
+    --chlorine: #4fe07a;
+    --chlorine-bright: #7dffb0;
+    --crystal: #4fd6ff;
+    --gold: #ffd54f;
+    --danger: #ff5c5c;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(79,214,255,0.06), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(79,224,122,0.06), transparent 45%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+
+  .wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 72px 0 48px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--chlorine);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--chlorine);
+    box-shadow: 0 0 10px var(--chlorine-bright);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.75); }
+  }
+
+  h1 {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.08;
+    margin: 0 0 18px;
+    letter-spacing: -0.01em;
+  }
+
+  h1 span {
+    color: var(--chlorine-bright);
+  }
+
+  .hero-sub {
+    max-width: 560px;
+    color: var(--text-dim);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .readout {
+    margin-top: 32px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .readout b {
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  /* ---------- TABLE HEADER ---------- */
+  .table-header {
+    padding: 40px 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .table-header h2 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--crystal);
+  }
+
+  /* ---------- GRID (tabela periódica) ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    padding-bottom: 80px;
+  }
+
+  .tile {
+    position: relative;
+    display: block;
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 18px 18px 20px;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  }
+
+  .tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(79,224,122,0.16), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+
+  .tile:hover,
+  .tile:focus-visible {
+    border-color: var(--chlorine);
+    background: var(--bg-panel-hover);
+    transform: translateY(-3px);
+    outline: none;
+  }
+
+  .tile:hover::before,
+  .tile:focus-visible::before {
+    opacity: 1;
+  }
+
+  .tile-index {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+
+  .tile-symbol {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 30px;
+    color: var(--chlorine-bright);
+    margin: 10px 0 4px;
+    line-height: 1;
+  }
+
+  .tile-name {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .tile-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.45;
+    margin: 0;
+  }
+
+  .tile-tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--crystal);
+    letter-spacing: 0.04em;
+  }
+
+  .tile-tag::after {
+    content: " →";
+  }
+
+  /* Empty slot for future games */
+  .tile.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-style: dashed;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    min-height: 140px;
+    text-align: center;
+    cursor: default;
+  }
+
+  .tile.empty:hover {
+    transform: none;
+    border-color: var(--line);
+    background: var(--bg-panel);
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Bancada ativa</div>
+      <h1>Coleção de <span>joguinhos</span><br>em desenvolvimento contínuo.</h1>
+      <p class="hero-sub">
+        Cada entrada abaixo é um experimento jogável, direto do navegador —
+        sem instalar nada. Escolha um elemento para abrir.
+      </p>
+      <div class="readout">
+        <div><b id="game-count">1</b> jogo publicado</div>
+        <div>Rodando via <b>Pygame + Pygbag</b></div>
+        <div>Atualizado sob demanda</div>
+      </div>
+    </div>
+
+    <div class="table-header">
+      <h2>Tabela de jogos</h2>
+      <span class="count">01 elemento catalogado</span>
+    </div>
+
+    <div class="grid" id="game-grid">
+      <!-- Os tiles são gerados a partir da lista GAMES abaixo -->
+    </div>
+
+    <footer>
+      Adicione novos jogos editando a lista <code>GAMES</code> no topo do script deste arquivo.
+    </footer>
+  </div>
+
+<script>
+  // ======================================================
+  // Para adicionar um novo jogo, copie um bloco e edite:
+  //   symbol   -> sigla curta (estilo tabela periódica, 2-3 letras)
+  //   name     -> nome do jogo
+  //   desc     -> descrição de uma linha
+  //   url      -> link para a pasta build/web publicada (pygbag)
+  // ======================================================
+  const GAMES = [
+    {
+      symbol: "Cl",
+      name: "Barão do Cloro",
+      desc: "Boss fight de ação em fases contra o Barão do Cloro. Pule, atire e ative seu ultimate.",
+      url: "./barao-do-cloro/"
+    }
+    // { symbol: "Xx", name: "Próximo Jogo", desc: "...", url: "./proximo-jogo/" },
+  ];
+
+  const grid = document.getElementById('game-grid');
+  const countEl = document.querySelector('.count');
+  const gameCountEl = document.getElementById('game-count');
+
+  GAMES.forEach((game, i) => {
+    const tile = document.createElement('a');
+    tile.className = 'tile';
+    tile.href = game.url;
+    tile.innerHTML = `
+      <div class="tile-index">${String(i + 1).padStart(2, '0')}</div>
+      <div class="tile-symbol">${game.symbol}</div>
+      <div class="tile-name">${game.name}</div>
+      <p class="tile-desc">${game.desc}</p>
+      <span class="tile-tag">Jogar</span>
+    `;
+    grid.appendChild(tile);
+  });
+
+  // Slot vazio convidando a adicionar o próximo jogo
+  const emptyTile = document.createElement('div');
+  emptyTile.className = 'tile empty';
+  emptyTile.textContent = '+ próximo elemento';
+  grid.appendChild(emptyTile);
+
+  countEl.textContent = `${String(GAMES.length).padStart(2, '0')} elemento${GAMES.length !== 1 ? 's' : ''} catalogado${GAMES.length !== 1 ? 's' : ''}`;
+  gameCountEl.textContent = GAMES.length;
+</script>
+
+</body>
+</html>
